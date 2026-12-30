@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { feed, render } from '../dist-ssr/render.js'
+import renderer from '../dist-ssr/render.cjs'
+const { feed, render } = renderer
 
 const template = readFileSync(new URL('../dist-ssr/index.html', import.meta.url), 'utf8')
 const post = {

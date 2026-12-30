@@ -1,6 +1,7 @@
 // Сервер Surf Landing: статика из dist/ + API контента и авторизации админки.
 // Запуск: npm run server (читает server/.env через --env-file).
 import crypto from 'node:crypto'
+import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -885,6 +886,7 @@ app.get('/api/cover/:slug', asyncRoute(async (req, res) => {
 
 // Serve the same HTML to browsers and crawlers, including freshly edited posts.
 let template
+const loadRenderer = createRequire(import.meta.url)
 const site = asyncRoute(async (req, res) => {
   const raw = req.path.replace(/^\/api\/site(?=\/|$)/, '') || '/'
   if (typeof raw !== 'string' || !/^\/(?!\/)/.test(raw)) return res.sendStatus(400)
@@ -893,7 +895,14 @@ const site = asyncRoute(async (req, res) => {
   if (/^\/(en\/)?admin(?:\/|$)/.test(route)) {
     return res.set('X-Robots-Tag', 'noindex, nofollow').set('Cache-Control', 'no-store').send(template)
   }
-  const { render, feed } = await import('../dist-ssr/render.js')
+  let renderer
+  try {
+    renderer = loadRenderer(path.join(ROOT, 'dist-ssr/render.cjs'))
+  } catch (error) {
+    console.error('Renderer unavailable:', error)
+    return res.set('Cache-Control', 'no-store').send(template)
+  }
+  const { render, feed } = renderer
   // A preview deployment without Blob credentials must not publish demo posts.
   const { posts, events, docs } = process.env.VERCEL && !USE_BLOB_STORAGE
     ? { posts: [], events: [], docs: emptyDocs() }
