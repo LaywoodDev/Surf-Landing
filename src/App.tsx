@@ -36,6 +36,8 @@ import { AdminGate } from './pages/admin/AdminGate'
 import { Admin } from './pages/admin/Admin'
 
 import { Metadata } from './Metadata'
+import { guides } from './guides'
+import { Guide } from './pages/Guide'
 
 const Docs = lazy(() =>
   import('./pages/Docs').then((m) => ({ default: m.Docs }))
@@ -126,6 +128,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          {Object.keys(guides).map(path => <Route key={path} path={path} element={<Guide path={path} />} />)}
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/events" element={<Events />} />

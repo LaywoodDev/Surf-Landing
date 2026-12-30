@@ -71,6 +71,15 @@
   }
 }
 
+.guide {
+  overflow-wrap: anywhere;
+  max-width: 680px;
+  a, summary { display: flex; align-items: center; min-height: 48px; font-size: 17px; }
+  summary { display: list-item; padding: 12px 0; cursor: pointer; font-weight: 600; }
+  p { font-size: 17px; }
+  h1 { margin-bottom: 16px; }
+}
+
 .legal-title {
   font-size: 44px;
   margin-bottom: 12px;

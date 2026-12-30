@@ -1,4 +1,5 @@
 import type { Post } from './data/posts'
+import { guides } from './guides'
 
 export function articleLanguage(post: Post) {
   return /[а-яё]/i.test(post.title + post.excerpt) ? 'ru' : 'en'
@@ -22,6 +23,10 @@ export const pages: Record<string, [string, string, string, string]> = {
   '/privacy': ['Политика конфиденциальности Surf', 'Как Surf обрабатывает и защищает персональные данные пользователей.', 'Surf privacy policy', 'How Surf processes and protects personal data.'],
   '/agreement': ['Пользовательское соглашение Surf', 'Условия использования мессенджера Surf, права и обязанности пользователей.', 'Surf user agreement', 'Terms of use, rights and responsibilities for Surf users.'],
   '/contacts': ['Контакты и реквизиты Surf', 'Как связаться с поддержкой Surf по вопросам аккаунта, оплаты и персональных данных.', 'Surf contacts and support', 'Contact Surf support about your account, payments and personal data.'],
+}
+
+for (const [path, { ru, en }] of Object.entries(guides)) {
+  pages[path] = [ru.title, ru.intro, en.title, en.intro]
 }
 
 export function pageUrl(path: string, lang = 'ru') {

@@ -12,3 +12,9 @@
 - [Блог](https://about.surf-app.xyz/blog)
 - [Поддержка](https://about.surf-app.xyz/contacts)
 - [English](https://about.surf-app.xyz/en)
+
+## Инструкции
+
+- [Как разобрать PDF в Opus](https://about.surf-app.xyz/ai-messenger)
+- [Как создать ИИ-агента для итогов встреч](https://about.surf-app.xyz/ai-agents)
+- [Как попробовать Surf вместо Telegram для рабочего чата](https://about.surf-app.xyz/telegram-alternative)

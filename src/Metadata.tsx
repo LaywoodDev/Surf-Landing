@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom'
+import { guides } from './guides'
 import { useContent } from './context/ContentContext'
 import { useLang } from './context/LangContext'
 import { RUSTORE_URL, WEB_APP_URL } from './pages/Download'
@@ -21,7 +22,11 @@ export function Metadata() {
   const image = post && /^\/(?!\/)/.test(post.cover) ? origin + post.cover : origin + '/surf-preview.jpg'
   const publisher = { '@type': 'Organization', name: 'Surf', url: origin, logo: origin + '/Logo.svg',
     sameAs: ['https://t.me/AppSurf', 'https://www.tiktok.com/@app.surf', 'https://www.instagram.com/message.surf/'] }
-  const entity = post ? {
+  const guide = guides[path]?.[lang]
+  const entity = guide ? {
+    '@type': 'Article', headline: guide.title, author: publisher,
+    hasPart: guide.faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+  } : post ? {
     '@type': 'BlogPosting', headline: post.title, datePublished: isoDate(post.date), author: publisher,
   } : path === '/' || path === '/download' ? {
     '@type': 'SoftwareApplication', name: 'Surf', applicationCategory: 'CommunicationApplication',

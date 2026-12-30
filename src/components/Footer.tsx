@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Logo } from './Logo'
+import { guides } from '../guides'
 import { useLang, useT } from '../context/LangContext'
 
 type FooterColumn = {
@@ -26,6 +27,7 @@ export function Footer() {
       links: [
         { label: t('Documentation', 'Документация'), href: '/docs' },
         { label: t('Blog', 'Блог'), href: '/blog' },
+        ...Object.entries(guides).map(([href, guide]) => ({ href, label: guide[lang].label })),
         { label: t('Events', 'Ивенты'), href: '/events' },
       ],
     },
