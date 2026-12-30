@@ -1,9 +1,7 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 import type { ReactNode } from 'react'
 
 export type Lang = 'en' | 'ru'
-
-const STORAGE_KEY = 'surf-lang'
 
 interface LangContextValue {
   lang: Lang
@@ -12,27 +10,17 @@ interface LangContextValue {
 
 const LangContext = createContext<LangContextValue | null>(null)
 
-function initialLang(): Lang {
-  try {
-    return localStorage.getItem(STORAGE_KEY) === 'ru' ? 'ru' : 'en'
-  } catch {
-    return 'en'
-  }
-}
-
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(initialLang)
-
+export function LangProvider({ children, lang }: { children: ReactNode; lang: Lang }) {
   useEffect(() => {
     document.documentElement.lang = lang
-    try {
-      localStorage.setItem(STORAGE_KEY, lang)
-    } catch {
-      // приватный режим — язык просто не запомнится
-    }
   }, [lang])
 
-  const setLang = (next: Lang) => setLangState(next)
+  const setLang = (next: Lang) => {
+    if (lang === next) return
+    const url = new URL(location.href)
+    url.pathname = next === 'en' ? '/en' + (url.pathname === '/' ? '' : url.pathname) : url.pathname.slice(3) || '/'
+    location.assign(url)
+  }
 
   return (
     <LangContext.Provider value={{ lang, setLang }}>

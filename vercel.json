@@ -1,13 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "api/index.js": { "includeFiles": "dist-ssr/**" } },
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "/api?path=:path*"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/:route*",
+      "destination": "/api?path=site/:route*"
     }
   ]
 }

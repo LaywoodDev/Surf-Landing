@@ -49,8 +49,8 @@ export function Hero() {
 
       <p className="hero-subtitle">
         {t(
-          'Chat, share files, make audio calls, and stay in sync across mobile and desktop — all in one clean app.',
-          'Переписка, файлы, аудиозвонки и синхронизация между телефоном и компьютером — всё в одном удобном приложении.'
+          'Surf is a messenger with a built-in AI assistant, Opus. Chat, share files and make voice calls on your phone or computer.',
+          'Surf — мессенджер со встроенным ИИ-помощником Opus. Общайтесь, отправляйте файлы и звоните с телефона или компьютера.'
         )}
       </p>
 

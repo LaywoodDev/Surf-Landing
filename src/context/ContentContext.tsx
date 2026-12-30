@@ -19,7 +19,7 @@ export interface BilingualDoc {
   en: DocChapter
 }
 
-interface ContentState {
+export interface ContentState {
   posts: Post[]
   events: EventItem[]
   docs: DocsState
@@ -52,16 +52,17 @@ async function api<T>(path: string, options?: RequestInit): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export function ContentProvider({ children }: { children: ReactNode }) {
+export function ContentProvider({ children, initial }: { children: ReactNode; initial?: ContentState }) {
   // Мгновенный первый рендер из сидов, затем подменяем данными с сервера.
   // Если API недоступен (статический хостинг) — остаёмся на сидах read-only.
-  const [state, setState] = useState<ContentState>({
+  const [state, setState] = useState<ContentState>(initial ?? {
     posts: seedPosts,
     events: seedEvents,
     docs: { ru: [], en: [] },
   })
 
   useEffect(() => {
+    if (initial) return
     fetch('/api/content')
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then((data) => {
@@ -77,7 +78,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         }
       })
       .catch(() => {})
-  }, [])
+  }, [initial])
 
   const value: ContentContextValue = {
     posts: state.posts,

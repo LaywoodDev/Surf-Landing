@@ -29,7 +29,9 @@ npm start                            # сборка + запуск сервер�
 
 ### Деплой на Vercel
 
-Проект содержит `vercel.json` для SPA-маршрутов и Vercel Function в `api/index.js` для серверного API.
+`vercel.json` направляет публичные страницы и API в `api/index.js`. Статика остаётся в `dist/`, шаблон и React-рендерер — в `dist-ssr/`. Нужны оба каталога. Русский сайт открывается по `/`, английский — по `/en`. Язык статьи для canonical определяется по заголовку и описанию: в CMS у статьи один текст.
+
+После деплоя проверьте `/`, `/en`, `/docs`, статью из `/blog`, `/robots.txt`, `/llms.txt`, `/sitemap.xml`, `/rss.xml` и ответ 404 для неизвестного адреса. Карта сайта и RSS используют тот же источник, что и страницы. Кэш CDN — 60 секунд, при обновлении возможна выдача предыдущей версии ещё до 120 секунд. Для индексации подтвердите домен в Google Search Console, Яндекс Вебмастере и Bing Webmaster Tools и отправьте `https://about.surf-app.xyz/sitemap.xml`.
 
 Перед production-деплоем:
 
@@ -92,7 +94,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 |---|---|
 | `npm run dev` | Dev-сервер Vite с HMR |
 | `npm run build` | Проверка типов (`tsc -b`) + сборка в `dist/` |
-| `npm run preview` | Превью собранного фронтенда |
+| `npm run preview` | Собранный сайт с серверным рендерингом (нужен `server/.env`, как для `npm run server`) |
 | `npm run server` | Запуск Express-сервера (читает `server/.env`) |
 | `npm start` | Сборка + запуск сервера (продакшн) |
 | `npm run lint` | Oxlint |

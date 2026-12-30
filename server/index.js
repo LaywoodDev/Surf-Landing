@@ -875,6 +875,43 @@ app.post('/api/admin/ai/docs', requireAuth, async (req, res) => {
   }
 })
 
+app.get('/api/cover/:slug', asyncRoute(async (req, res) => {
+  const { posts } = await loadContent()
+  const cover = posts.find(p => p.slug === req.params.slug)?.cover
+  const match = /^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/.exec(cover)
+  if (!match) return res.sendStatus(404)
+  res.set('Cache-Control', 'public, max-age=60, s-maxage=300').type(match[1]).send(Buffer.from(match[2], 'base64'))
+}))
+
+// Serve the same HTML to browsers and crawlers, including freshly edited posts.
+let template
+const site = asyncRoute(async (req, res) => {
+  const raw = req.path.replace(/^\/api\/site(?=\/|$)/, '') || '/'
+  if (typeof raw !== 'string' || !/^\/(?!\/)/.test(raw)) return res.sendStatus(400)
+  const route = raw.replace(/\/+$/, '') || '/'
+  template ??= fs.readFileSync(path.join(ROOT, 'dist-ssr/index.html'), 'utf8')
+  if (/^\/(en\/)?admin(?:\/|$)/.test(route)) {
+    return res.set('X-Robots-Tag', 'noindex, nofollow').set('Cache-Control', 'no-store').send(template)
+  }
+  const { render, feed } = await import('../dist-ssr/render.js')
+  // A preview deployment without Blob credentials must not publish demo posts.
+  const { posts, events, docs } = process.env.VERCEL && !USE_BLOB_STORAGE
+    ? { posts: [], events: [], docs: emptyDocs() }
+    : await loadContent()
+  const content = { events, docs, posts: posts.map(post => ({
+    ...post, cover: post.cover.startsWith('data:image/') ? `/api/cover/${encodeURIComponent(post.slug)}` : post.cover,
+  })) }
+  res.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=120')
+  if (route === '/sitemap.xml' || route === '/rss.xml') {
+    return res.type(route === '/rss.xml' ? 'application/rss+xml' : 'application/xml').send(feed(route, content))
+  }
+  const { status, html } = await render(template, route, content)
+  res.status(status).send(html)
+})
+app.get(/^\/api\/site(?:\/|$)/, site)
+app.use(express.static(DIST_DIR, { redirect: false }))
+app.get(/^(?!\/api(?:\/|$))/, site)
+
 app.use((error, req, res, next) => {
   console.error('Server error:', error)
   if (res.headersSent) return next(error)
@@ -884,13 +921,6 @@ app.use((error, req, res, next) => {
   res.status(statusCode).json({
     error: error.publicMessage || 'Internal server error',
   })
-})
-
-// Статика + SPA fallback
-app.use(express.static(DIST_DIR))
-app.use((req, res, next) => {
-  if (req.method !== 'GET' || req.path.startsWith('/api/')) return next()
-  res.sendFile(path.join(DIST_DIR, 'index.html'))
 })
 
 export default app

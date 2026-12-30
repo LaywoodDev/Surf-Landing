@@ -43,7 +43,7 @@ export function ProductGallery() {
             data-reveal
             style={{ '--reveal-delay': `${index * 0.12}s` } as CSSProperties}
           >
-            <img src={phone.src} alt={phone.alt} width="306" height="631" />
+            <img loading="lazy" src={phone.src} alt={phone.alt} width="306" height="631" />
           </div>
         ))}
       </div>

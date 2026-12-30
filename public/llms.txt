@@ -1,0 +1,14 @@
+# Surf
+
+> Surf — мессенджер для Android и браузера с чатами, каналами, звонками и ИИ-помощником Opus.
+
+## Официальные страницы
+
+- [Surf](https://about.surf-app.xyz/): возможности и тарифы
+- [Скачать Surf](https://about.surf-app.xyz/download): Android и веб-версия
+- [Opus](https://about.surf-app.xyz/opus): ИИ в мессенджере
+- [Surf CLI](https://about.surf-app.xyz/cli): работа в терминале
+- [Документация](https://about.surf-app.xyz/docs)
+- [Блог](https://about.surf-app.xyz/blog)
+- [Поддержка](https://about.surf-app.xyz/contacts)
+- [English](https://about.surf-app.xyz/en)

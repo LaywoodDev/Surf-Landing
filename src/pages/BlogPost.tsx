@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { useContent } from '../context/ContentContext'
 import { useT } from '../context/LangContext'
 import { Markdown } from '../components/Markdown'
@@ -11,7 +11,7 @@ export function BlogPost() {
   const post = posts.find((item) => item.slug === slug)
 
   if (!post) {
-    return <Navigate to="/blog" replace />
+    return <main className="post-page"><h1>{t('Post not found', 'Статья не найдена')}</h1><Link to="/blog">{t('All posts', 'Все посты')}</Link></main>
   }
 
   return (

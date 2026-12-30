@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/render.tsx --outDir dist-ssr && node -e \"require('fs').renameSync('dist/index.html','dist-ssr/index.html')\"",
     "lint": "oxlint",
-    "preview": "vite preview",
+    "test:seo": "node --test server/seo.test.js",
+    "preview": "npm run server",
     "server": "node --env-file=server/.env server/index.js",
     "start": "npm run build && npm run server"
   },

@@ -1,11 +1,12 @@
 import { useEffect, useState, type MouseEvent } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useHref, useLocation, useNavigate } from 'react-router-dom'
 import { Logo } from './Logo'
 import { useT } from '../context/LangContext'
 
 export function Header() {
   const location = useLocation()
   const navigate = useNavigate()
+  const home = useHref('/')
   const [menuOpen, setMenuOpen] = useState(false)
   const t = useT()
 
@@ -38,12 +39,12 @@ export function Header() {
             </Link>
           </li>
           <li>
-            <a href="/#product" onClick={goToSection('product')}>
+            <a href={`${home}#product`} onClick={goToSection('product')}>
               {t('Product', 'Продукт')}
             </a>
           </li>
           <li>
-            <a href="/#plans" onClick={goToSection('plans')}>
+            <a href={`${home}#plans`} onClick={goToSection('plans')}>
               {t('Plans', 'Тарифы')}
             </a>
           </li>
@@ -78,12 +79,12 @@ export function Header() {
               </Link>
             </li>
             <li>
-              <a href="/#product" onClick={goToSection('product')}>
+              <a href={`${home}#product`} onClick={goToSection('product')}>
                 {t('Product', 'Продукт')}
               </a>
             </li>
             <li>
-              <a href="/#plans" onClick={goToSection('plans')}>
+              <a href={`${home}#plans`} onClick={goToSection('plans')}>
                 {t('Plans', 'Тарифы')}
               </a>
             </li>

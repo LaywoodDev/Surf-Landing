@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /en/admin
+Disallow: /api/
+Allow: /api/cover/
+
+Sitemap: https://about.surf-app.xyz/sitemap.xml

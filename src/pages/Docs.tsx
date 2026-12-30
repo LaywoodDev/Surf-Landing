@@ -124,7 +124,7 @@ export function Docs() {
 
   return (
     <main className="docs-page">
-      <header className="docs-hero" data-reveal>
+      <header className="docs-hero">
         <p className="docs-eyebrow">{t('Surf documentation', 'Документация Surf')}</p>
         <h1>{t('Everything you need to use Surf', 'Всё необходимое для работы с Surf')}</h1>
         <p className="docs-hero-text">

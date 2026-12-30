@@ -35,6 +35,8 @@ import { Contacts } from './pages/Contacts'
 import { AdminGate } from './pages/admin/AdminGate'
 import { Admin } from './pages/admin/Admin'
 
+import { Metadata } from './Metadata'
+
 const Docs = lazy(() =>
   import('./pages/Docs').then((m) => ({ default: m.Docs }))
 )
@@ -118,6 +120,7 @@ function App() {
 
   return (
     <>
+      <Metadata />
       <Header />
       <Suspense fallback={null}>
         <Routes>
@@ -133,6 +136,7 @@ function App() {
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/contacts" element={<Contacts />} />
           <Route path="/docs" element={<Docs />} />
+          <Route path="*" element={<main className="legal-page"><h1>404 — {lang === 'ru' ? 'Страница не найдена' : 'Page not found'}</h1></main>} />
           <Route element={<AdminGate />}>
             <Route path="/admin" element={<Admin />} />
             <Route path="/admin/blog/new" element={<AdminPostForm />} />
