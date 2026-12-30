@@ -11,6 +11,12 @@ const post = {
 }
 const content = { posts: [post], events: [], docs: { ru: [], en: [] } }
 
+test('IndexNow includes only blog lists and distinct public article URLs', () => {
+  const updated = { ...post, title: 'News', excerpt: 'Surf', slug: 'news' }
+  assert.deepEqual(renderer.blogUrls([post, updated, post, { ...post, slug: '../admin' }]),
+    ['/blog', '/en/blog', '/blog/test', '/en/blog/news'].map(p => `https://about.surf-app.xyz${p}`))
+})
+
 test('every sitemap URL has a server-rendered heading and self-canonical', async () => {
   const sitemap = feed('/sitemap.xml', content)
   assert.doesNotMatch(sitemap, /\/admin|\/events|\/en\/blog\/test/)

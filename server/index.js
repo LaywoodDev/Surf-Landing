@@ -466,6 +466,21 @@ app.get('/api/content', asyncRoute(async (req, res) => {
 }))
 
 // Админские ручки постов
+async function notifyIndexNow(...posts) {
+  if (process.env.VERCEL_ENV !== 'production') return
+  try {
+    const { blogUrls } = loadRenderer(path.join(ROOT, 'dist-ssr/render.cjs'))
+    const response = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST', signal: AbortSignal.timeout(3000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ host: 'about.surf-app.xyz', key: 'a5d44119845d2f3ab1e334bf7f220fd7', urlList: blogUrls(posts) }),
+    })
+    if (!response.ok) console.warn('IndexNow:', response.status)
+  } catch (error) {
+    console.warn('IndexNow:', error.message)
+  }
+}
+
 app.post('/api/admin/posts', requireAuth, asyncRoute(async (req, res) => {
   const post = req.body
   if (!validatePost(post)) return res.status(400).json({ error: 'invalid post' })
@@ -475,6 +490,7 @@ app.post('/api/admin/posts', requireAuth, asyncRoute(async (req, res) => {
   }
   content.posts.unshift(post)
   await saveContent(content)
+  await notifyIndexNow(post)
   res.status(201).json(post)
 }))
 
@@ -484,19 +500,22 @@ app.put('/api/admin/posts/:slug', requireAuth, asyncRoute(async (req, res) => {
   const content = await loadContent()
   const idx = content.posts.findIndex((p) => p.slug === req.params.slug)
   if (idx === -1) return res.status(404).json({ error: 'not found' })
+  const previous = content.posts[idx]
   content.posts[idx] = post
   await saveContent(content)
+  await notifyIndexNow(previous, post)
   res.json(post)
 }))
 
 app.delete('/api/admin/posts/:slug', requireAuth, asyncRoute(async (req, res) => {
   const content = await loadContent()
-  const before = content.posts.length
+  const removed = content.posts.find(p => p.slug === req.params.slug)
   content.posts = content.posts.filter((p) => p.slug !== req.params.slug)
-  if (content.posts.length === before) {
+  if (!removed) {
     return res.status(404).json({ error: 'not found' })
   }
   await saveContent(content)
+  await notifyIndexNow(removed)
   res.json({ ok: true })
 }))
 

@@ -5,6 +5,12 @@ import { ContentProvider, type ContentState } from './context/ContentContext'
 import { LangProvider } from './context/LangContext'
 import { articleLanguage, isoDate, json, pages, pageUrl } from './seo'
 
+export function blogUrls(posts: ContentState['posts']) {
+  return [...new Set([pageUrl('/blog'), pageUrl('/blog', 'en'),
+    ...posts.filter(p => /^[\p{L}\p{N}_-]+$/u.test(p.slug))
+      .map(p => pageUrl(`/blog/${p.slug}`, articleLanguage(p)))])]
+}
+
 function xml(text: string) {
   return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
